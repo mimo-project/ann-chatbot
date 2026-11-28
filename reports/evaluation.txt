@@ -1,0 +1,61 @@
+Test set: 100 sentences, 16 intents
+ANN test accuracy: 85.00%
+(The same split also picked the early-stopping point, so run --cv for an unbiased number.)
+
+Per-intent scores (precision = how often a predicted intent is right,
+recall = how many of its real questions were found):
+                   precision    recall  f1-score   support
+
+ about_university       0.50      0.33      0.40         6
+admission_process       1.00      1.00      1.00         6
+    ai_curriculum       0.86      1.00      0.92         6
+  campus_location       0.60      1.00      0.75         6
+            clubs       0.86      1.00      0.92         6
+          contact       1.00      0.50      0.67         6
+          courses       0.71      0.71      0.71         7
+    exam_schedule       1.00      1.00      1.00         6
+             fees       1.00      1.00      1.00         7
+          goodbye       0.62      0.71      0.67         7
+         greeting       0.80      0.67      0.73         6
+           hostel       1.00      1.00      1.00         6
+          library       1.00      1.00      1.00         6
+        placement       1.00      0.83      0.91         6
+      scholarship       1.00      1.00      1.00         7
+           thanks       0.83      0.83      0.83         6
+
+         accuracy                           0.85       100
+        macro avg       0.86      0.85      0.84       100
+     weighted avg       0.86      0.85      0.84       100
+
+Saved reports/confusion_matrix.png
+
+Wrong predictions:
+  'okay goodbye': true=goodbye, predicted=thanks (0.79)
+  'i be do': true=goodbye, predicted=courses (0.47)
+  'campus interview': true=placement, predicted=campus_location (0.99)
+  'how big be the university': true=about_university, predicted=campus_location (0.64)
+  'ty': true=thanks, predicted=goodbye (0.18)
+  'which year be the university found': true=about_university, predicted=campus_location (0.44)
+  'university email': true=contact, predicted=about_university (0.53)
+  'bca and mca course': true=courses, predicted=ai_curriculum (0.36)
+  'email address': true=contact, predicted=campus_location (0.62)
+  'hii': true=greeting, predicted=goodbye (0.18)
+  'heyy': true=greeting, predicted=goodbye (0.18)
+  'what can i study here': true=courses, predicted=greeting (0.38)
+  'how many school do the university have': true=about_university, predicted=courses (0.62)
+  'how many student study here': true=about_university, predicted=clubs (0.52)
+  'connect me to a human': true=contact, predicted=about_university (0.29)
+
+Confidence threshold: how many questions get answered, and how often correctly
+  threshold  answered  accuracy-when-answered
+      0.50      90%                92.22%
+      0.60      86%                94.19%
+      0.70      81%                97.53%  <- chatbot.py
+      0.80      76%                98.68%
+      0.90      71%                98.59%
+
+Comparison on the same train/test split (TF-IDF features):
+  ANN (this project)    85.00%
+  Naive Bayes           80.00%
+  Linear SVM            87.00%
+  Logistic Regression   85.00%
